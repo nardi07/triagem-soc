@@ -95,6 +95,16 @@ Os três arquivos em `exemplos/` cobrem situações diferentes. A saída de todo
 | `caso_fernanda.csv` | password spraying interno em duas rodadas, com sucesso na conta `fernanda.lima` | TP · Alta |
 | `conta_desativada.csv` | conta desativada de ex-funcionário usada a cada 30 minutos | Inconclusivo · Baixa (provável automação esquecida) |
 
+## Do resultado ao ticket
+
+O classificador aponta; quem decide é o analista. Em [`docs/tickets-exemplo.md`](docs/tickets-exemplo.md) há um ticket N1 completo para cada caso, com resumo, evidências, análise, atividade descartada, decisão de escalonamento, lacunas e IOCs:
+
+| Caso | Decisão do N1 |
+|---|---|
+| Brute force via RDP sem sucesso | escalado ao N2: RDP exposto à internet |
+| Password spraying com sucesso | escalado ao N2 imediatamente: conta comprometida |
+| Conta desativada em uso | chamado de baixa prioridade para o TI remover a credencial antiga |
+
 ## Testes
 
 ```bash
