@@ -1,3 +1,0 @@
-# O classificador usa só a biblioteca padrão do Python 3.9+.
-openpyxl>=3.1   # opcional: só para salvar em .xlsx
-pytest>=7       # opcional: só para rodar os testes

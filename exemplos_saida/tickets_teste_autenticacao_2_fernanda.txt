@@ -1,0 +1,62 @@
+11 eventos de autenticação reconhecidos em 12 linhas
+🕒 Horários do log estavam em UTC e foram convertidos para BRT (UTC-3).
+
+============================================================
+TICKET DE TRIAGEM — N1                                   #001
+Título:  [CRÍTICA] Password Spraying -> Conta Comprometida · origem 10[.]20[.]8[.]112 (interna) · destino (host não identificado)
+Data/hora do início: 20/11/2026 02:41:02 BRT     Analista: ____________
+Regra/origem do alerta: classificador heurístico de autenticação (limiares: 5 falhas / 5 contas em 15 min) · confiança alta
+Ativo(s): (host não identificado) · fonte: Windows (Security, CSV) · criticidade: (preencher)
+Tipo(s) de logon: 3 (rede)
+Usuário(s) alvo: admin, ana.costa, backup, carlos.mendes, fernanda.lima, joao.pereira, marcos.alves
+Conta(s) com logon APÓS as falhas: fernanda.lima  ⚠️ possível comprometimento
+
+O QUE ACONTECEU
+Entre 20/11/2026 02:41:02 e 20/11/2026 02:43:06, a origem 10[.]20[.]8[.]112 (interna) gerou 11 eventos de logon (10 falhas contra 7 conta(s)) e depois de 10 falhas houve logon com sucesso como fernanda.lima.
+
+O QUE O SUBSTATUS E O LOGONTYPE MOSTRAM
+- Motivo das falhas: 8x senha errada, 2x usuário não existe
+- Contas que NÃO existem (domínio/sistema): admin, backup (o atacante está chutando nomes)
+
+LINHA DO TEMPO (BRT)
+- 20/11/2026 02:41:02 primeira falha a partir de 10[.]20[.]8[.]112
+- 20/11/2026 02:43:01 última falha (10ª)
+- 20/11/2026 02:43:06 LOGON COM SUCESSO como fernanda.lima em (host não identificado) (linha 12 do log)
+
+ENRIQUECIMENTO
+| IOC (defangado) | Tipo | Fonte consultada | Resultado |
+|---|---|---|---|
+| 10[.]20[.]8[.]112 | IP de origem (interna) | AbuseIPDB / VirusTotal / CMDB (IP interno!) | (preencher) |
+| fernanda.lima | conta usada no logon com sucesso | AD / dono da conta | (preencher) |
+
+ESCOPO VERIFICADO
+- Outros usuários/hosts com a mesma origem: (preencher após busca no SIEM)
+- Houve acesso com credencial válida? SIM: fernanda.lima
+
+CLASSIFICAÇÃO
+- [x] TP  [ ] FP  [ ] Benigno-TP  [ ] Inconclusivo   (TP provável — confirmar com enriquecimento)
+- Severidade: CRÍTICA — justificativa: houve logon com sucesso depois de várias falhas da mesma origem
+- ATT&CK: Credential Access → T1110.003 (Password Spraying) · Initial Access/Persistence → T1078 (Valid Accounts)
+
+DECISÃO
+- [ ] Fechado — motivo:
+- [x] Escalado ao N2 — horário: ____
+  - O que vi: Password Spraying -> Conta Comprometida a partir de 10[.]20[.]8[.]112 contra (host não identificado), com sucesso como fernanda.lima.
+  - O que já verifiquei: logs de autenticação do período (teste_autenticacao_2_fernanda.csv); linha do tempo acima.
+  - O que não consegui verificar: reputação do IP, outras contas/servidores com a mesma origem, atividade no endpoint (EDR), se o dono da conta reconhece o acesso.
+  - Por que é relevante: acesso com credencial válida = possível incidente em andamento.
+  - Recomendação (decisão do N2/N3): avaliar bloqueio de 10[.]20[.]8[.]112, reset/desativação de fernanda.lima, isolamento do host e revisão de persistência.
+
+NÃO VERIFICADO / LACUNAS
+- Atividade fora da autenticação (processos, rede, arquivos) — checar EDR/SIEM
+- Se o acesso foi do dono legítimo da conta (confirmar por canal oficial)
+
+### 🔎 Extras para estudo
+KQL: SecurityEvent | where IpAddress == "10.20.8.112" | summarize count() by EventID, TargetUserName, Computer
+KQL: SecurityEvent | where EventID == 4624 and IpAddress == "10.20.8.112" | project TimeGenerated, TargetUserName, LogonType, Computer
+
+===== TABELA RESUMO =====
+         IP               Externo  Falhas  Sucessos  Contas_com_Falha                             Tipo_Ataque Classificacao Severidade
+10.20.8.112 não (interno/privado)      10         1                 7 Password Spraying -> Conta Comprometida   TP provável    CRÍTICA
+
+1 ticket(s) gerado(s); 0 origem(ns) benigna(s), abaixo dos limiares (sem ticket).

@@ -1,6 +1,6 @@
 # Tickets de exemplo (N1)
 
-Um ticket N1 para cada caso de demonstração, mostrando o caminho completo: **o log entra, o classificador aponta e o analista confere, documenta e decide.**
+Um ticket N1 para cada caso de demonstração, mostrando o caminho completo: **o log entra, o notebook aponta e o analista confere, documenta e decide.** Estes tickets foram escritos à mão, como referência; compare com os que os notebooks geram em [`exemplos_saida/`](../exemplos_saida).
 
 Todos os dados são fictícios. Horários em Brasília (UTC-3). IOCs escritos com `[.]` para evitar cliques acidentais.
 
@@ -20,7 +20,7 @@ Estrutura usada em todos os tickets:
 
 ## Ticket 1 — Brute force via RDP sem sucesso
 
-**Arquivo:** `exemplos/madrugada_no_servidor.csv`
+**Arquivo:** `logs_teste/autenticacao/teste_autenticacao_1_madrugada.csv`
 
 ```
 TÍTULO:         Brute force via RDP contra SRV-RDP01 a partir de IP externo (sem sucesso)
@@ -79,7 +79,7 @@ IOCs
 
 ## Ticket 2 — Password spraying com sucesso (conta comprometida)
 
-**Arquivo:** `exemplos/caso_fernanda.csv`
+**Arquivo:** `logs_teste/autenticacao/teste_autenticacao_2_fernanda.csv`
 
 ```
 TÍTULO:         Password spraying interno com logon bem-sucedido na conta fernanda.lima
@@ -136,7 +136,7 @@ fernanda.lima (conta comprometida)
 
 ## Ticket 3 — Conta desativada em uso
 
-**Arquivo:** `exemplos/conta_desativada.csv`
+**Arquivo:** `logs_teste/autenticacao/teste_autenticacao_1_madrugada.csv` (linhas do paulo.ribeiro)
 
 ```
 TÍTULO:         Tentativas periódicas com a conta desativada paulo.ribeiro no SRV-FILE01

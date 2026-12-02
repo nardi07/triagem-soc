@@ -1,0 +1,115 @@
+20 eventos de autenticação reconhecidos em 22 linhas · 1 eventos de conta (4723/4740/4767...)
+🕒 Horários do log estavam em UTC e foram convertidos para BRT (UTC-3).
+
+============================================================
+TICKET DE TRIAGEM — N1                                   #001
+Título:  [MÉDIA] Brute Force (sem sucesso) · origem 203[.]0[.]113[.]88 (externa) · destino SRV-RDP01
+Data/hora do início: 19/11/2026 01:12:03 BRT     Analista: ____________
+Regra/origem do alerta: classificador heurístico de autenticação (limiares: 5 falhas / 5 contas em 15 min) · confiança média
+Ativo(s): SRV-RDP01 · fonte: Windows (Security, CSV) · criticidade: (preencher)
+Tipo(s) de logon: 10 (RDP)
+Usuário(s) alvo: lucia.martins, suporte.ti
+
+O QUE ACONTECEU
+Entre 19/11/2026 01:12:03 e 19/11/2026 01:13:44, a origem 203[.]0[.]113[.]88 (externa) gerou 11 eventos de logon (11 falhas contra 2 conta(s)) e nenhum logon com sucesso depois das falhas.
+
+O QUE O SUBSTATUS E O LOGONTYPE MOSTRAM
+- Motivo das falhas: 9x senha errada, 2x conta bloqueada
+- Contas bloqueadas durante a atividade: suporte.ti
+- LogonType 10 (RDP) a partir de IP externo: o acesso remoto está exposto à internet
+
+LINHA DO TEMPO (BRT)
+- 19/11/2026 01:12:03 primeira falha a partir de 203[.]0[.]113[.]88
+- 19/11/2026 01:13:44 última falha (11ª)
+
+EVENTOS DE CONTA RELACIONADOS (±1h · contexto — avalie antes de concluir)
+- 19/11/2026 01:12:12 4740 suporte.ti: conta BLOQUEADA
+
+ENRIQUECIMENTO
+| IOC (defangado) | Tipo | Fonte consultada | Resultado |
+|---|---|---|---|
+| 203[.]0[.]113[.]88 | IP de origem (externa) | AbuseIPDB / VirusTotal | (preencher) |
+| lucia.martins | conta alvo | AD / dono da conta | (preencher) |
+| suporte.ti | conta alvo | AD / dono da conta | (preencher) |
+
+ESCOPO VERIFICADO
+- Outros usuários/hosts com a mesma origem: (preencher após busca no SIEM)
+- Houve acesso com credencial válida? NÃO (neste log)
+
+CLASSIFICAÇÃO
+- [x] TP  [ ] FP  [ ] Benigno-TP  [ ] Inconclusivo   (TP provável — confirmar com enriquecimento)
+- Severidade: MÉDIA — justificativa: muitas falhas da mesma origem, sem sucesso; RDP acessível pela internet
+- ATT&CK: Credential Access → T1110.001 (Password Guessing) · Initial Access/Persistence → T1133 (External Remote Services)
+
+DECISÃO
+- [ ] Fechado — motivo:
+- [x] Escalado ao N2 — horário: ____
+  - O que vi: Brute Force (sem sucesso) a partir de 203[.]0[.]113[.]88 contra SRV-RDP01.
+  - O que já verifiquei: logs de autenticação do período (teste_autenticacao_1_madrugada.csv); linha do tempo acima.
+  - O que não consegui verificar: reputação do IP, outras contas/servidores com a mesma origem, atividade no endpoint (EDR).
+  - Por que é relevante: tentativa ativa de adivinhar senhas; contas fracas podem cair. O RDP está exposto à internet: amanhã a senha pode ser acertada.
+  - Recomendação (decisão do N2): avaliar bloqueio de 203[.]0[.]113[.]88 e checar se alguma conta alvo tem senha fraca/sem MFA; revisar a exposição da porta 3389 (exigir VPN/MFA).
+
+NÃO VERIFICADO / LACUNAS
+- Atividade fora da autenticação (processos, rede, arquivos) — checar EDR/SIEM
+
+### 🔎 Extras para estudo
+KQL: SecurityEvent | where IpAddress == "203.0.113.88" | summarize count() by EventID, TargetUserName, Computer
+
+============================================================
+TICKET DE TRIAGEM — N1                                   #002
+Título:  [BAIXA] Conta desativada em uso · origem 10[.]30[.]9[.]40 (interna) · destino SRV-FILE01
+Data/hora do início: 19/11/2026 08:20:33 BRT     Analista: ____________
+Regra/origem do alerta: classificador heurístico de autenticação (limiares: 5 falhas / 5 contas em 15 min) · confiança -
+Ativo(s): SRV-FILE01 · fonte: Windows (Security, CSV) · criticidade: (preencher)
+Tipo(s) de logon: 3 (rede)
+Usuário(s) alvo: paulo.ribeiro
+
+O QUE ACONTECEU
+Entre 19/11/2026 08:20:33 e 19/11/2026 09:20:33, a origem 10[.]30[.]9[.]40 (interna) gerou 3 eventos de logon (3 falhas contra 1 conta(s)) e nenhum logon com sucesso depois das falhas.
+
+O QUE O SUBSTATUS E O LOGONTYPE MOSTRAM
+- Motivo das falhas: 3x conta desativada
+- Contas DESATIVADAS usadas: paulo.ribeiro (ninguém deveria usar)
+- Intervalo quase fixo de ~30 min entre as tentativas: comportamento de máquina, não de pessoa
+
+LINHA DO TEMPO (BRT)
+- 19/11/2026 08:20:33 primeira falha a partir de 10[.]30[.]9[.]40
+- 19/11/2026 09:20:33 última falha (3ª)
+
+ENRIQUECIMENTO
+| IOC (defangado) | Tipo | Fonte consultada | Resultado |
+|---|---|---|---|
+| 10[.]30[.]9[.]40 | IP de origem (interna) | AbuseIPDB / VirusTotal / CMDB (IP interno!) | (preencher) |
+| paulo.ribeiro | conta alvo | AD / dono da conta | (preencher) |
+
+ESCOPO VERIFICADO
+- Outros usuários/hosts com a mesma origem: (preencher após busca no SIEM)
+- Houve acesso com credencial válida? NÃO (neste log)
+
+CLASSIFICAÇÃO
+- [ ] TP  [ ] FP  [ ] Benigno-TP  [x] Inconclusivo   (provável automação com credencial antiga — confirmar a origem)
+- Severidade: BAIXA — justificativa: poucas falhas e nenhum acesso, mas com conta desativada, em intervalo regular
+- ATT&CK: nenhuma técnica de ataque identificada
+
+DECISÃO
+- [ ] Fechado   [ ] Escalado ao N2   [x] Chamado para o TI (baixa prioridade)
+  - O que vi: 10[.]30[.]9[.]40 tentando autenticar em SRV-FILE01 com conta(s) desativada(s): paulo.ribeiro.
+  - Pedido ao TI: identificar o host 10[.]30[.]9[.]40 e remover a tarefa/serviço/unidade mapeada que ainda usa a credencial antiga.
+  - Reabrir e escalar ao N2 se: aparecer logon com sucesso dessa conta, tentativas de outra origem ou mudança no padrão.
+
+NÃO VERIFICADO / LACUNAS
+- Atividade fora da autenticação (processos, rede, arquivos) — checar EDR/SIEM
+
+### 🔎 Extras para estudo
+KQL: SecurityEvent | where IpAddress == "10.30.9.40" | summarize count() by EventID, TargetUserName, Computer
+
+===== TABELA RESUMO =====
+          IP               Externo  Falhas  Sucessos  Contas_com_Falha               Tipo_Ataque                 Classificacao Severidade
+203.0.113.88                   sim      11         0                 2 Brute Force (sem sucesso)                   TP provável      MÉDIA
+  10.30.9.40 não (interno/privado)       3         0                 1   Conta desativada em uso                  Inconclusivo      BAIXA
+   10.30.1.5 não (interno/privado)       0         1                 0                    Nenhum Benigno (abaixo dos limiares)      BAIXA
+  10.30.2.15 não (interno/privado)       0         2                 0                    Nenhum Benigno (abaixo dos limiares)      BAIXA
+  10.30.4.21 não (interno/privado)       2         1                 1                    Nenhum Benigno (abaixo dos limiares)      BAIXA
+
+2 ticket(s) gerado(s); 3 origem(ns) benigna(s), abaixo dos limiares (sem ticket).
