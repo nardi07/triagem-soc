@@ -5,7 +5,7 @@ Dois notebooks em Python (Google Colab) que leem logs, apontam o que é suspeito
 | Notebook | O que analisa | Abrir |
 |---|---|---|
 | [`triagem_autenticacao.ipynb`](notebooks/triagem_autenticacao.ipynb) | logons do Windows (4624/4625/4740…) e do Linux (sshd): brute force, password spraying, conta comprometida, conta desativada em uso | [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nardi07/triagem-soc/blob/main/notebooks/triagem_autenticacao.ipynb) |
-| [`triagem_processos.ipynb`](notebooks/triagem_processos.ipynb) | criação de processos (Sysmon 1 / 4688 / EDR): macro do Office, PowerShell codificado, LOLBins, mimikatz, apagar backups, persistência, reconhecimento | [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nardi07/triagem-soc/blob/main/notebooks/triagem_processos.ipynb) |
+| [`triagem_processos.ipynb`](notebooks/triagem_processos.ipynb) | o que foi **executado** na máquina. Windows (Sysmon 1 / 4688 / EDR): macro do Office, PowerShell codificado, LOLBins, mimikatz, apagar backups, persistência, reconhecimento. Linux (`sudo` e `cron` do auth.log/syslog): conta criada, conta virando sudo, crontab, `curl \| bash`, rastros apagados, shell reverso | [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nardi07/triagem-soc/blob/main/notebooks/triagem_processos.ipynb) |
 
 > ⚠️ Ferramentas de **triagem**, feitas para estudo e portfólio. Elas apontam onde olhar e explicam por quê; a conclusão é do analista e o procedimento da empresa prevalece. Todos os dados deste repositório são fictícios.
 
@@ -16,7 +16,9 @@ Dois notebooks em Python (Google Colab) que leem logs, apontam o que é suspeito
 3. Leia os tickets na tela.
 4. No fim, use os botões **⬇️ Baixar tickets** (.txt) e **⬇️ Baixar Excel** (anonimizado, com cores por severidade).
 
-**Formatos aceitos:** `.txt`, `.log`, `.csv`, Excel `.xlsx` e Word `.docx` (log colado ou em tabela); o de processos também lê `.json`/`.jsonl`. Horários em UTC são convertidos para Brasília (UTC-3).
+**Formatos aceitos:** `.txt`, `.log`, `.csv`, Excel `.xlsx` e Word `.docx` (log colado ou em tabela); o de processos também lê `.json`/`.jsonl`. O botão de upload aparece em toda rodada: se um arquivo der erro, rode ▶️ de novo e escolha outro.
+
+**Qual usar?** *Quem tentou entrar e conseguiu?* → autenticação (4624/4625, `sshd`). *O que foi executado?* → processos (`Image`/`CommandLine`, `sudo`, `cron`). Um log de servidor Linux costuma ter os dois: rode o mesmo arquivo nos dois notebooks. Horários em UTC são convertidos para Brasília (UTC-3).
 
 ## Exemplo de resultado
 
@@ -90,6 +92,23 @@ Cada regra mostra **o fato** (o que o log mostra), **por que preocupa** e **a hi
 | R13 | reconhecimento (whoami, net, nltest…) e rajada de reconhecimento |
 | R15 | documento com macro aberto de Downloads/anexo |
 
+**Linux** (linhas `sudo: … COMMAND=` e `CRON[…]: (…) CMD (…)` do `auth.log`/`syslog`):
+
+| Regra | Exemplo |
+|---|---|
+| L01 | criação de conta local (`useradd`, `adduser`) |
+| L02 | conta colocada no grupo `sudo`/`wheel`, edição do sudoers |
+| L03 | `crontab` criado/alterado (persistência) |
+| L04 | baixa e executa na hora (`curl`/`wget` + `sh`) |
+| L05 | arquivo (oculto) em `/tmp`, `/var/tmp`, `/dev/shm` |
+| L06 | histórico de comandos ou logs apagados |
+| L07 | chave SSH adicionada (`authorized_keys`) |
+| L08 | shell reverso (`/dev/tcp`, `nc -e`, `mkfifo`) |
+| L09 | desligar auditoria/firewall/antivírus (`setenforce 0`, `systemctl stop auditd`) |
+| L10 | acesso ao `/etc/shadow` |
+| L11 | bit SUID ligado ou `sudo` abrindo terminal de root |
+| L12 | tentativa de `sudo` negada |
+
 O ticket inclui a **árvore de processos** (pai → filho), os IOCs defangados e consultas KQL/SPL para o próximo passo.
 
 ## Estrutura
@@ -113,7 +132,8 @@ docs/             resultado esperado de cada teste e tickets N1 de referência
 ## Limitações
 
 - São heurísticas: não substituem SIEM, EDR nem a análise do analista.
-- Cada notebook vê uma fonte só (autenticação **ou** processos); não cruza com rede, proxy ou firewall.
+- Cada notebook vê uma fonte só (autenticação **ou** processos); não cruza com rede, proxy, firewall ou e-mail.
+- No Linux, o de processos vê só o que passou pelo `sudo` e pelo `cron`; comandos digitados sem `sudo` precisam de `auditd` ou EDR.
 - O de autenticação agrupa por IP de origem: um ataque distribuído por muitos IPs, com poucas tentativas cada, não aparece como um ataque só.
 - Com NLA ativada, falhas de RDP podem aparecer como LogonType 3; nesse caso o aviso de "RDP exposto" não aparece.
 - Não há baseline do ambiente (horários normais, contas de serviço, IPs de VPN).

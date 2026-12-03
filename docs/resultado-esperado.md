@@ -51,3 +51,12 @@ Total: **3 tickets**. Confira também a **árvore de processos** do HOST-B: os t
 
 
 As versões em Excel e Word de cada log devem gerar **exatamente os mesmos tickets** que o CSV/LOG correspondente.
+
+### teste_processos_linux.log (sudo e cron do Linux, com dois formatos de data)
+
+| Host | Resultado esperado |
+|---|---|
+| db01 | **CRÍTICA** · shell reverso pelo cron para 198.51.100.77, `setenforce 0`, leitura do `/etc/shadow`, chave em `authorized_keys`, `sudo` negado para `www-data` |
+| web02 | BAIXA, sem ticket: administradora fazendo `apt upgrade` e reiniciando o nginx em horário comercial; o `whoami` aparece só como aviso |
+
+Total: **1 ticket**.
