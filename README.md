@@ -4,7 +4,7 @@ Dois notebooks em Python (Google Colab) que leem logs, apontam o que é suspeito
 
 | Notebook | O que analisa | Abrir |
 |---|---|---|
-| [`triagem_autenticacao.ipynb`](notebooks/triagem_autenticacao.ipynb) | logons do Windows (4624/4625/4740…) e do Linux (sshd): brute force, password spraying, conta comprometida, conta desativada em uso | [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nardi07/triagem-soc/blob/main/notebooks/triagem_autenticacao.ipynb) |
+| [`triagem_autenticacao.ipynb`](notebooks/triagem_autenticacao.ipynb) | logins do Windows (4624/4625/4740…), do Linux (sshd) e do **Microsoft 365 / Entra ID** (com a auditoria da caixa de e-mail): brute force, password spraying, MFA fatigue, conta comprometida, login de país incomum, regra que desvia e-mails (BEC), conta desativada em uso | [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nardi07/triagem-soc/blob/main/notebooks/triagem_autenticacao.ipynb) |
 | [`triagem_processos.ipynb`](notebooks/triagem_processos.ipynb) | o que foi **executado** na máquina. Windows (Sysmon 1 / 4688 / EDR): macro do Office, PowerShell codificado, LOLBins, mimikatz, apagar backups, persistência, reconhecimento. Linux (`sudo` e `cron` do auth.log/syslog): conta criada, conta virando sudo, crontab, `curl \| bash`, rastros apagados, shell reverso | [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nardi07/triagem-soc/blob/main/notebooks/triagem_processos.ipynb) |
 
 > ⚠️ Ferramentas de **triagem**, feitas para estudo e portfólio. Elas apontam onde olhar e explicam por quê; a conclusão é do analista e o procedimento da empresa prevalece. Todos os dados deste repositório são fictícios.
@@ -18,7 +18,7 @@ Dois notebooks em Python (Google Colab) que leem logs, apontam o que é suspeito
 
 **Formatos aceitos:** `.txt`, `.log`, `.csv`, Excel `.xlsx` e Word `.docx` (log colado ou em tabela); o de processos também lê `.json`/`.jsonl`. O botão de upload aparece em toda rodada: se um arquivo der erro, rode ▶️ de novo e escolha outro.
 
-**Qual usar?** *Quem tentou entrar e conseguiu?* → autenticação (4624/4625, `sshd`). *O que foi executado?* → processos (`Image`/`CommandLine`, `sudo`, `cron`). Um log de servidor Linux costuma ter os dois: rode o mesmo arquivo nos dois notebooks. Horários em UTC são convertidos para Brasília (UTC-3).
+**Qual usar?** *Quem tentou entrar e conseguiu?* (e, na nuvem, o que fez na caixa de e-mail) → autenticação (4624/4625, `sshd`, Microsoft 365). *O que foi executado?* → processos (`Image`/`CommandLine`, `sudo`, `cron`). Um log de servidor Linux costuma ter os dois: rode o mesmo arquivo nos dois notebooks. Horários em UTC são convertidos para Brasília (UTC-3).
 
 ## Exemplo de resultado
 
@@ -68,6 +68,17 @@ Os tickets e as planilhas completas de cada log de teste estão em [`exemplos_sa
 | conta desativada em uso (SubStatus `0xC0000072`) | Inconclusivo · chamado para o TI; avisa se o intervalo é regular (automação) | – |
 | contas inexistentes (`0xC0000064` / sshd "invalid user") | enumeração de usuários (observação) | – |
 | eventos de conta (4740 bloqueio, 4720, 4723, 4767…) | contexto no ticket | – |
+
+**Microsoft 365 / Entra ID** (CSV de logins com `resultType` e, opcionalmente, a auditoria do Exchange no mesmo arquivo):
+
+| Situação | Como é classificada | ATT&CK |
+|---|---|---|
+| senha certa (`50074`) vinda de origem de ataque ou de país incomum | senha descoberta · ALTA | T1110.003 |
+| vários MFA negados (`500121`) para a mesma conta | MFA fatigue | T1621 |
+| login com sucesso depois disso | conta comprometida · CRÍTICA | T1078.004 |
+| login com sucesso de país fora de `PAISES_ESPERADOS`, sem falhas | Inconclusivo · MÉDIA (confirmar com o usuário) | T1078.004 |
+| regra de caixa de entrada que encaminha para fora, apaga/esconde, tem nome escondido ou filtra "pagamento/boleto" | regra maliciosa (fraude BEC) | T1114.003, T1564.008 |
+| `MailItemsAccessed` em massa, `Set-Mailbox` com encaminhamento | coleta de e-mails | T1114.002, T1114.003 |
 
 Os limiares (`LIMIAR_FALHAS`, `LIMIAR_SPRAY`, `JANELA_MIN`) ficam no topo do notebook. Contar dentro de uma janela de tempo evita que um IP de VPN/NAT, com erros de vários usuários espalhados no dia, vire "ataque".
 

@@ -1,0 +1,130 @@
+ℹ️ Microsoft 365: logins do Entra ID a partir da linha 1
+ℹ️ Microsoft 365: auditoria da caixa de e-mail a partir da linha 17
+ℹ️ Domínio da empresa considerado: vinicola.example (mude DOMINIO_EMPRESA no topo se estiver errado)
+14 eventos de autenticação reconhecidos em 20 linhas · 3 ações de caixa de e-mail (Microsoft 365)
+🕒 Horários do log estavam em UTC e foram convertidos para BRT (UTC-3).
+
+============================================================
+TICKET DE TRIAGEM — N1                                   #001
+Título:  [CRÍTICA] Password Spraying -> MFA Fatigue -> Conta Comprometida -> Regra maliciosa no e-mail · origem 203[.]0[.]113[.]140 (externa) · destino Office 365 Exchange Online
+Data/hora do início: 21/11/2026 01:10:00 BRT     Analista: ____________
+Regra/origem do alerta: classificador heurístico de autenticação (limiares: 5 falhas / 5 contas em 15 min) · confiança alta
+Ativo(s): Office 365 Exchange Online · fonte: Microsoft 365 (Entra ID) · criticidade: (preencher)
+Usuário(s) alvo: lucas.prado@vinicola.example, paulo.reis@vinicola.example, renata.dias@vinicola.example, sonia.melo@vinicola.example, teo.campos@vinicola.example, vera.lins@vinicola.example
+Conta(s) com logon APÓS as falhas: vera.lins@vinicola.example  ⚠️ possível comprometimento
+
+O QUE ACONTECEU
+Entre 21/11/2026 01:10:00 e 21/11/2026 01:26:02, a origem 203[.]0[.]113[.]140 (externa) gerou 10 eventos de logon (5 falhas contra 5 conta(s)) e depois de 5 falhas houve logon com sucesso como vera.lins@vinicola.example.
+Antes do acesso, 3 pedido(s) de MFA foram NEGADOS para vera.lins@vinicola.example: o atacante insistiu nas notificações até alguém aprovar (MFA fatigue).
+Depois do login, a mesma origem fez 2 ação(ões) suspeita(s) na caixa de e-mail (detalhes abaixo).
+
+O QUE OS CÓDIGOS DO ENTRA ID MOSTRAM (resultType)
+- 1x 0 = login com sucesso
+- 5x 50126 = senha ou usuário errado
+- 3x 500121 = MFA falhou/negado
+- 1x 50074 = senha CERTA, aguardando o MFA
+- Senha CERTA (MFA pedido) para: vera.lins@vinicola.example  ⚠️ a senha está com o atacante, mesmo que o MFA tenha segurado
+- MFA fatigue: 3 notificação(ões) negada(s) para vera.lins@vinicola.example
+- País(es) fora do esperado ('BR',): RU
+
+LINHA DO TEMPO (BRT)
+- 21/11/2026 01:10:00 primeira falha a partir de 203[.]0[.]113[.]140
+- 21/11/2026 01:10:48 última falha (5ª)
+- 21/11/2026 01:11:00 senha de vera.lins@vinicola.example ACEITA (50074: senha CERTA, aguardando o MFA)
+- 21/11/2026 01:12:30 a 01:19:45 3 MFA NEGADO(S) para vera.lins@vinicola.example
+- 21/11/2026 01:26:02 LOGON COM SUCESSO como vera.lins@vinicola.example em Office 365 Exchange Online (linha 14 do log)
+- 21/11/2026 01:30:15 New-InboxRule por vera.lins@vinicola.example: encaminha e-mails para FORA da empresa (contas.vinicola@mail-externo.example); apaga ou esconde as mensagens (a vítima não vê); nome escondido ('..'); filtra e-mails de pagamento: padrão de fraude BEC
+- 21/11/2026 01:33:00 MailItemsAccessed por vera.lins@vinicola.example: acesso em massa: 540 e-mails lidos
+
+AÇÕES NA CAIXA DE E-MAIL DEPOIS DO LOGIN (Microsoft 365, mesma origem)
+⚠️ 21/11/2026 01:30:15 New-InboxRule · vera.lins@vinicola.example · encaminha e-mails para FORA da empresa (contas.vinicola@mail-externo.example); apaga ou esconde as mensagens (a vítima não vê); nome escondido ('..'); filtra e-mails de pagamento: padrão de fraude BEC
+      Parâmetros: Name=..; SubjectContainsWords=fatura,pagamento,pix; ForwardTo=contas.vinicola@mail-externo.example; MoveToFolder=RSS Feeds
+⚠️ 21/11/2026 01:33:00 MailItemsAccessed · vera.lins@vinicola.example · acesso em massa: 540 e-mails lidos
+      Parâmetros: Count=540
+
+ENRIQUECIMENTO
+| IOC (defangado) | Tipo | Fonte consultada | Resultado |
+|---|---|---|---|
+| 203[.]0[.]113[.]140 | IP de origem (externa) | AbuseIPDB / VirusTotal | (preencher) |
+| vera.lins@vinicola.example | conta usada no logon com sucesso | Entra ID / dono da conta | (preencher) |
+| contas[.]vinicola@mail-externo[.]example | e-mail externo que recebe as mensagens desviadas | gateway de e-mail / reputação | (preencher) |
+
+ESCOPO VERIFICADO
+- Outros usuários/hosts com a mesma origem: (preencher após busca no SIEM)
+- Houve acesso com credencial válida? SIM: vera.lins@vinicola.example
+
+CLASSIFICAÇÃO
+- [x] TP  [ ] FP  [ ] Benigno-TP  [ ] Inconclusivo   (TP provável — confirmar com enriquecimento)
+- Severidade: CRÍTICA — justificativa: houve logon com sucesso depois de várias falhas da mesma origem; MFA fatigue; regra/ação maliciosa na caixa de e-mail
+- ATT&CK: Credential Access → T1110.003 (Password Spraying) · Credential Access → T1621 (MFA Request Generation) · Initial Access/Persistence → T1078.004 (Valid Accounts: Cloud Accounts) · Collection → T1114.003 (Email Forwarding Rule) · Defense Evasion → T1564.008 (Email Hiding Rules) · Collection → T1114.002 (Remote Email Collection)
+
+DECISÃO
+- [ ] Fechado — motivo:
+- [x] Escalado ao N2 — horário: ____
+  - O que vi: Password Spraying -> MFA Fatigue -> Conta Comprometida -> Regra maliciosa no e-mail a partir de 203[.]0[.]113[.]140 contra Office 365 Exchange Online, com sucesso como vera.lins@vinicola.example.
+  - O que já verifiquei: logs de login do Entra ID e auditoria do Microsoft 365 do período (teste_autenticacao_4_microsoft365.csv); linha do tempo acima.
+  - O que não consegui verificar: reputação do IP, outras contas/servidores com a mesma origem, atividade no endpoint (EDR), se o dono da conta reconhece o acesso.
+  - Por que é relevante: conta de nuvem com acesso válido e regra maliciosa no e-mail: risco de fraude de pagamento (BEC).
+  - Recomendação (decisão do N2/N3): revogar as sessões e tokens de vera.lins@vinicola.example, trocar a senha e refazer o cadastro do MFA, remover a(s) regra(s) de caixa de entrada criada(s), bloquear 203[.]0[.]113[.]140, revisar as outras contas alvo e avisar a área da conta sobre pedidos de pagamento.
+
+NÃO VERIFICADO / LACUNAS
+- E-mails enviados pela conta, aplicativos OAuth autorizados, logins nas outras contas alvo — checar no Microsoft 365/Sentinel
+- Se o acesso foi do dono legítimo da conta (confirmar por canal oficial)
+
+### 🔎 Extras para estudo
+KQL: SigninLogs | where IPAddress == "203.0.113.140" | summarize tentativas = count(), usuarios = dcount(UserPrincipalName) by ResultType
+KQL: OfficeActivity | where ClientIP startswith "203.0.113.140" | project TimeGenerated, UserId, Operation, Parameters
+KQL: SigninLogs | where UserPrincipalName == "vera.lins@vinicola.example" | project TimeGenerated, IPAddress, Location, ResultType, AppDisplayName
+
+============================================================
+TICKET DE TRIAGEM — N1                                   #002
+Título:  [MÉDIA] Login com sucesso de país incomum · origem 192[.]0[.]2[.]80 (externa) · destino Office 365 Exchange Online
+Data/hora do início: 21/11/2026 10:05:00 BRT     Analista: ____________
+Regra/origem do alerta: classificador heurístico de autenticação (limiares: 5 falhas / 5 contas em 15 min) · confiança baixa
+Ativo(s): Office 365 Exchange Online · fonte: Microsoft 365 (Entra ID) · criticidade: (preencher)
+Usuário(s) alvo: lucas.prado@vinicola.example
+
+O QUE ACONTECEU
+Entre 21/11/2026 10:05:00 e 21/11/2026 10:05:00, a origem 192[.]0[.]2[.]80 (externa) gerou 1 eventos de logon (0 falhas contra 0 conta(s)) e nenhum logon com sucesso depois das falhas.
+
+O QUE OS CÓDIGOS DO ENTRA ID MOSTRAM (resultType)
+- 1x 0 = login com sucesso
+- País(es) fora do esperado ('BR',): PT
+
+LINHA DO TEMPO (BRT)
+- 21/11/2026 10:05:00 login com sucesso como lucas.prado@vinicola.example de PT
+
+ENRIQUECIMENTO
+| IOC (defangado) | Tipo | Fonte consultada | Resultado |
+|---|---|---|---|
+| 192[.]0[.]2[.]80 | IP de origem (externa) | AbuseIPDB / VirusTotal | (preencher) |
+| lucas.prado@vinicola.example | conta alvo | Entra ID / dono da conta | (preencher) |
+
+ESCOPO VERIFICADO
+- Outros usuários/hosts com a mesma origem: (preencher após busca no SIEM)
+- Houve acesso com credencial válida? NÃO (neste log)
+
+CLASSIFICAÇÃO
+- [ ] TP  [ ] FP  [ ] Benigno-TP  [x] Inconclusivo   (confirmar com o usuário se estava viajando ou usando VPN)
+- Severidade: MÉDIA — justificativa: login com sucesso de país fora do esperado (PT), sem falhas antes
+- ATT&CK: Initial Access/Persistence → T1078.004 (Valid Accounts: Cloud Accounts)
+
+DECISÃO
+- [ ] Fechado   [ ] Escalado ao N2   [x] Confirmar com o usuário (canal oficial, não por e-mail)
+  - O que vi: login com sucesso de PT como lucas.prado@vinicola.example, sem falhas antes.
+  - Fechar se: o usuário confirmar viagem ou VPN. Escalar ao N2 se: ele não reconhecer o acesso ou houver ação estranha na conta.
+
+NÃO VERIFICADO / LACUNAS
+- E-mails enviados pela conta, aplicativos OAuth autorizados, logins nas outras contas alvo — checar no Microsoft 365/Sentinel
+
+### 🔎 Extras para estudo
+KQL: SigninLogs | where IPAddress == "192.0.2.80" | summarize tentativas = count(), usuarios = dcount(UserPrincipalName) by ResultType
+KQL: OfficeActivity | where ClientIP startswith "192.0.2.80" | project TimeGenerated, UserId, Operation, Parameters
+
+===== TABELA RESUMO =====
+           IP Externo  Falhas  Sucessos  Contas_com_Falha                                                                         Tipo_Ataque                 Classificacao Severidade
+203.0.113.140     sim       5         1                 5 Password Spraying -> MFA Fatigue -> Conta Comprometida -> Regra maliciosa no e-mail                   TP provável    CRÍTICA
+   192.0.2.80     sim       0         1                 0                                                   Login com sucesso de país incomum                  Inconclusivo      MÉDIA
+198.51.100.60     sim       1         2                 1                                                                              Nenhum Benigno (abaixo dos limiares)      BAIXA
+
+2 ticket(s) gerado(s); 1 origem(ns) benigna(s), abaixo dos limiares (sem ticket).

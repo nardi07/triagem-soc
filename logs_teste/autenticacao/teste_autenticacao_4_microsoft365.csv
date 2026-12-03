@@ -1,0 +1,20 @@
+createdDateTime_UTC,userPrincipalName,ipAddress,location,appDisplayName,clientAppUsed,resultType,resultDescription
+2026-11-20T11:02:00Z,renata.dias@vinicola.example,198.51.100.60,BR-SC,Office 365 Exchange Online,Browser,0,Success
+2026-11-20T11:30:00Z,paulo.reis@vinicola.example,198.51.100.60,BR-SC,Office 365 Exchange Online,Browser,50126,Invalid username or password
+2026-11-20T11:30:40Z,paulo.reis@vinicola.example,198.51.100.60,BR-SC,Office 365 Exchange Online,Browser,0,Success
+2026-11-21T04:10:00Z,renata.dias@vinicola.example,203.0.113.140,RU,Office 365 Exchange Online,Browser,50126,Invalid username or password
+2026-11-21T04:10:12Z,paulo.reis@vinicola.example,203.0.113.140,RU,Office 365 Exchange Online,Browser,50126,Invalid username or password
+2026-11-21T04:10:24Z,lucas.prado@vinicola.example,203.0.113.140,RU,Office 365 Exchange Online,Browser,50126,Invalid username or password
+2026-11-21T04:10:36Z,sonia.melo@vinicola.example,203.0.113.140,RU,Office 365 Exchange Online,Browser,50126,Invalid username or password
+2026-11-21T04:10:48Z,teo.campos@vinicola.example,203.0.113.140,RU,Office 365 Exchange Online,Browser,50126,Invalid username or password
+2026-11-21T04:11:00Z,vera.lins@vinicola.example,203.0.113.140,RU,Office 365 Exchange Online,Browser,50074,Strong Authentication is required.
+2026-11-21T04:12:30Z,vera.lins@vinicola.example,203.0.113.140,RU,Office 365 Exchange Online,Browser,500121,Authentication failed during strong authentication request.
+2026-11-21T04:15:10Z,vera.lins@vinicola.example,203.0.113.140,RU,Office 365 Exchange Online,Browser,500121,Authentication failed during strong authentication request.
+2026-11-21T04:19:45Z,vera.lins@vinicola.example,203.0.113.140,RU,Office 365 Exchange Online,Browser,500121,Authentication failed during strong authentication request.
+2026-11-21T04:26:02Z,vera.lins@vinicola.example,203.0.113.140,RU,Office 365 Exchange Online,Browser,0,Success
+2026-11-21T13:05:00Z,lucas.prado@vinicola.example,192.0.2.80,PT,Office 365 Exchange Online,Mobile Apps and Desktop clients,0,Success
+
+CreationTime_UTC,UserId,Operation,ClientIP,Parameters
+2026-11-20T12:00:00Z,renata.dias@vinicola.example,New-InboxRule,198.51.100.60,Name=Fornecedores; From=pedidos@fornecedor-uva.example; MoveToFolder=Fornecedores
+2026-11-21T04:30:15Z,vera.lins@vinicola.example,New-InboxRule,203.0.113.140,"Name=..; SubjectContainsWords=fatura,pagamento,pix; ForwardTo=contas.vinicola@mail-externo.example; MoveToFolder=RSS Feeds"
+2026-11-21T04:33:00Z,vera.lins@vinicola.example,MailItemsAccessed,203.0.113.140,Count=540

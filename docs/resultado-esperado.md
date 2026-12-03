@@ -35,6 +35,16 @@ Total: **1 ticket**.
 
 Total: **2 tickets**.
 
+### teste_autenticacao_4_microsoft365.csv (Microsoft 365: logins do Entra ID + auditoria da caixa de e-mail)
+
+| IP | Resultado esperado |
+|---|---|
+| 203.0.113.140 | **CRÍTICA** · Password Spraying → MFA Fatigue → Conta Comprometida (vera.lins) → regra que encaminha e-mails de pagamento para fora e os esconde; 540 e-mails lidos |
+| 192.0.2.80 | **MÉDIA** · login com sucesso de Portugal, sem falhas: Inconclusivo, confirmar com o usuário |
+| 198.51.100.60 | Benigno: escritório (BR-SC); a regra "Fornecedores" da renata.dias é comum |
+
+Total: **2 tickets**.
+
 ## triagem_processos.ipynb
 
 ### teste_processos.csv / .xlsx / teste_processos_tabela_no_word.docx (Sysmon evento 1)
