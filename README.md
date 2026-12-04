@@ -8,6 +8,8 @@ Três notebooks em Python (Google Colab) que leem logs, apontam o que é suspeit
 | [`triagem_email.ipynb`](notebooks/triagem_email.ipynb) | **e-mail suspeito / phishing** (`.eml` ou o original colado em `.txt`/`.docx`): SPF/DKIM/DMARC, From x Return-Path x Reply-To, domínio que imita a empresa, links e anexos (com SHA256), fraude BEC | [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nardi07/triagem-soc/blob/main/notebooks/triagem_email.ipynb) |
 | [`triagem_processos.ipynb`](notebooks/triagem_processos.ipynb) | o que foi **executado** na máquina. Windows (Sysmon 1 / 4688 / EDR): macro do Office, PowerShell codificado, LOLBins, mimikatz, apagar backups, persistência, reconhecimento. Linux (`sudo` e `cron` do auth.log/syslog): conta criada, conta virando sudo, crontab, `curl \| bash`, rastros apagados, shell reverso | [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nardi07/triagem-soc/blob/main/notebooks/triagem_processos.ipynb) |
 
+📄 **Resumo de uma página:** [o que cada notebook detecta](docs/o-que-cada-notebook-detecta.md).
+
 > ⚠️ Ferramentas de **triagem**, feitas para estudo e portfólio. Elas apontam onde olhar e explicam por quê; a conclusão é do analista e o procedimento da empresa prevalece. Todos os dados deste repositório são fictícios.
 
 ## Playbooks N1
@@ -146,6 +148,7 @@ playbooks/        guias de procedimento N1 para cada tipo de alerta
 docs/             resultado esperado de cada teste e tickets N1 de referência
 ```
 
+- [`docs/o-que-cada-notebook-detecta.md`](docs/o-que-cada-notebook-detecta.md): resumo de uma página com tudo o que cada notebook detecta.
 - [`docs/resultado-esperado.md`](docs/resultado-esperado.md): o que cada log de teste deve gerar.
 - [`docs/tickets-exemplo.md`](docs/tickets-exemplo.md): tickets N1 escritos à mão para os casos de autenticação, como referência de documentação.
 
