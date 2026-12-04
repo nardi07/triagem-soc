@@ -52,7 +52,14 @@ index=proxy url="*pagamento-boleto.example*" | stats count by user, src_ip, url
 **5. Se alguém digitou a senha:** siga o [playbook 03](03-conta-comprometida-m365.md). **Se alguém executou o anexo:** siga o [playbook 04](04-processo-suspeito.md).
 
 ## Com o notebook
-Ainda não há notebook de e-mail neste repositório: a análise é manual, seguindo os passos acima. O [notebook de autenticação](../notebooks/triagem_autenticacao.ipynb) ajuda no passo 5, se houver login suspeito depois do clique.
+Use o [notebook de e-mail](../notebooks/triagem_email.ipynb) com o **.eml** (ou o original colado em `.txt`/`.docx`). Dá para subir **vários e-mails de uma vez** (útil em campanha). No ticket, confira:
+- **Cabeçalhos e autenticação:** From, Return-Path, Reply-To, SPF/DKIM/DMARC;
+- **Caminho:** o primeiro `Received` (o mais perto da origem) e o IP de envio;
+- **Links ⚠️:** texto exibido diferente do destino, IP, encurtador, login fora de domínio confiável;
+- **Anexos ⚠️:** extensão dupla, executável, macro, `.zip` com executável dentro, com o **SHA256** para consultar (nunca envie o arquivo);
+- **Enriquecimento** e **Escopo:** a tabela de IOCs pronta e as 3 perguntas que só você responde (quem recebeu, quem clicou, quem digitou a senha).
+
+O notebook **não abre links nem anexos**. Configure `DOMINIOS_EMPRESA` e `DOMINIOS_CONFIAVEIS` (fornecedores reais) no topo para detectar domínios que os imitam. Se alguém digitou a senha, o [notebook de autenticação](../notebooks/triagem_autenticacao.ipynb) ajuda no passo 5.
 
 ## Como classificar
 

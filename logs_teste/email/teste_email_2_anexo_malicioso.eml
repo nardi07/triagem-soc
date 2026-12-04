@@ -1,0 +1,44 @@
+Return-Path: <nf@envio-198-51-100-23.example>
+Received: from mx01.cooperfrutas.example (mx01.cooperfrutas.example
+ [10.50.0.10]) by mbx02.cooperfrutas.example; Wed, 25 Nov 2026 13:40:00 +0000
+Received: from envio-198-51-100-23.example (envio-198-51-100-23.example
+ [198.51.100.23]) by mx01.cooperfrutas.example with ESMTPS; Wed, 25 Nov 2026
+ 13:40:00 +0000
+Authentication-Results: mx01.cooperfrutas.example; spf=softfail
+ smtp.mailfrom=envio-198-51-100-23.example; dkim=none; dmarc=fail
+ header.from=pagamentos-boleto.example
+From: "Financeiro" <nf@pagamentos-boleto.example>
+To: joao.lima@cooperfrutas.example
+Subject: Nota fiscal e boleto em atraso - pagamento hoje
+Date: Wed, 25 Nov 2026 13:40:00 +0000
+Message-ID: <2124190238443808966@envio-198-51-100-23.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============4308488626639794727=="
+
+--===============4308488626639794727==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Segue em anexo a nota fiscal e o boleto vencido. Efetue o pagamento hoje para=
+ evitar protesto.
+
+--===============4308488626639794727==
+Content-Type: application/zip
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Nota_Fiscal_2611.pdf.zip"
+MIME-Version: 1.0
+
+UEsDBBQAAAAAAGN6hF2/BIDbLwAAAC8AAAAYAAAATm90YV9GaXNjYWxfMjYxMS5wZGYuZXhlQVJR
+VUlWTyBGQUxTTyBERSBUUkVJTkFNRU5UTyAtIE5BTyBFIEVYRUNVVEFWRUxQSwECFAMUAAAAAABj
+eoRdvwSA2y8AAAAvAAAAGAAAAAAAAAAAAAAAgAEAAAAATm90YV9GaXNjYWxfMjYxMS5wZGYuZXhl
+UEsFBgAAAAABAAEARgAAAGUAAAAAAA==
+
+--===============4308488626639794727==
+Content-Type: application/vnd.ms-word.document.macroEnabled.12
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="boleto_2611.docm"
+MIME-Version: 1.0
+
+RE9DVU1FTlRPIEZBTFNPIERFIFRSRUlOQU1FTlRPIC0gU0VNIE1BQ1JP
+
+--===============4308488626639794727==--

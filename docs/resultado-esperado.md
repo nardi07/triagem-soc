@@ -70,3 +70,16 @@ As versões em Excel e Word de cada log devem gerar **exatamente os mesmos ticke
 | web02 | BAIXA, sem ticket: administradora fazendo `apt upgrade` e reiniciando o nginx em horário comercial; o `whoami` aparece só como aviso |
 
 Total: **1 ticket**.
+
+## triagem_email.ipynb
+
+Logs em [`logs_teste/email/`](../logs_teste/email) (empresa fictícia `cooperfrutas.example`). Os anexos de teste são **textos falsos e inofensivos** com nomes de arquivo perigosos.
+
+| Arquivo | Resultado esperado |
+|---|---|
+| `teste_email_1_credenciais.eml` | **ALTA** · Phishing de credenciais: domínio `cooperfrutas-ti.example` imita a empresa, SPF/DMARC fail, link mostra o webmail mas leva para `cooperfrutas-login.example` |
+| `teste_email_2_anexo_malicioso.eml` | **ALTA** · Phishing com anexo: `Nota_Fiscal_2611.pdf.zip` (extensão dupla, com `.pdf.exe` dentro) e `boleto_2611.docm` (macro) |
+| `teste_email_3_bec.eml` | **ALTA** · Fraude BEC: "diretor" usando e-mail gratuito, Reply-To para outro domínio, pedido de transferência para nova conta em sigilo (SPF/DKIM/DMARC passam: o e-mail é autenticado, a fraude está no conteúdo) |
+| `teste_email_4_legitimo.eml` | **BAIXA** · Sem sinais fortes: comunicação interna autenticada, link para a intranet |
+| `teste_email_5_colado.txt` | igual ao 1 (original colado num .txt, com observação antes dos cabeçalhos) |
+| `teste_email_6_bec_no_word.docx` | igual ao 3 (original colado num Word) |

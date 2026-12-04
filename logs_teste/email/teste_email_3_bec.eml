@@ -1,0 +1,27 @@
+Return-Path: <carlos.diretor.ficticio.soc@gmail.com>
+Received: from mx01.cooperfrutas.example (mx01.cooperfrutas.example
+ [10.50.0.10]) by mbx02.cooperfrutas.example; Thu, 26 Nov 2026 18:05:00 +0000
+Received: from mail-sor-f41.google.example (mail-sor-f41.google.example
+ [192.0.2.77]) by mx01.cooperfrutas.example with ESMTPS; Thu, 26 Nov 2026
+ 18:05:00 +0000
+Authentication-Results: mx01.cooperfrutas.example; spf=pass
+ smtp.mailfrom=gmail.com; dkim=pass header.d=gmail.com; dmarc=pass
+ header.from=gmail.com
+From: "Carlos Andrade - Diretor" <carlos.diretor.ficticio.soc@gmail.com>
+To: financeiro@cooperfrutas.example
+Reply-To: Carlos Andrade <c.andrade.diretoria@mail-externo.example>
+Subject: Pagamento urgente fornecedor
+Date: Thu, 26 Nov 2026 18:05:00 +0000
+Message-ID: <4305076679038204549@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Oi, estou em reuni=C3=A3o e n=C3=A3o consigo falar agora. Preciso de um favor=
+ urgente: o fornecedor mudou de conta e precisamos fazer a transfer=C3=AAncia=
+ de R$ 48.700,00 hoje ainda para a nova conta banc=C3=A1ria abaixo. Mantenha =
+em sigilo at=C3=A9 eu voltar.
+
+Banco 999 Ag 0001 CC 12345-6 Favorecido: Fornecedor Exemplo Ltda
+
+Carlos

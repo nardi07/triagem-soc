@@ -1,0 +1,37 @@
+Return-Path: <comunicacao@cooperfrutas.example>
+Received: from mx01.cooperfrutas.example (mx01.cooperfrutas.example
+ [10.50.0.10]) by mbx02.cooperfrutas.example; Fri, 27 Nov 2026 12:00:00 +0000
+Received: from exch01.cooperfrutas.example (exch01.cooperfrutas.example
+ [10.50.0.20]) by mx01.cooperfrutas.example with ESMTPS; Fri, 27 Nov 2026
+ 12:00:00 +0000
+Authentication-Results: mx01.cooperfrutas.example; spf=pass
+ smtp.mailfrom=cooperfrutas.example; dkim=pass header.d=cooperfrutas.example;
+ dmarc=pass header.from=cooperfrutas.example
+From:
+ =?utf-8?q?Comunica=C3=A7=C3=A3o?= Interna <comunicacao@cooperfrutas.example>
+To: todos@cooperfrutas.example
+Subject: Agenda da =?utf-8?q?confraterniza=C3=A7=C3=A3o?= de fim de ano
+Date: Fri, 27 Nov 2026 12:00:00 +0000
+Message-ID: <1143814875817655335@cooperfrutas.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============5364705377849065480=="
+
+--===============5364705377849065480==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Ol=C3=A1! A confraterniza=C3=A7=C3=A3o ser=C3=A1 no dia 18/12. Confira a prog=
+rama=C3=A7=C3=A3o na intranet: https://intranet.cooperfrutas.example/noticias=
+/confraternizacao
+
+--===============5364705377849065480==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>Ol=C3=A1! A confraterniza=C3=A7=C3=A3o ser=C3=A1 no dia 18/12. Confira a <=
+a href=3D"https://intranet.cooperfrutas.example/noticias/confraternizacao">pr=
+ograma=C3=A7=C3=A3o na intranet</a>.</p>
+
+--===============5364705377849065480==--

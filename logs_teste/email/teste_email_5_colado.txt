@@ -1,0 +1,41 @@
+Reportado pela usuária maria.souza em 24/11. Original da mensagem abaixo:
+
+Return-Path: <bounce@mailer-203-0-113-25.example>
+Received: from mx01.cooperfrutas.example (mx01.cooperfrutas.example
+ [10.50.0.10]) by mbx02.cooperfrutas.example; Tue, 24 Nov 2026 10:12:05 +0000
+Received: from mailer-203-0-113-25.example (mailer-203-0-113-25.example
+ [203.0.113.25]) by mx01.cooperfrutas.example with ESMTPS; Tue, 24 Nov 2026
+ 10:12:05 +0000
+Authentication-Results: mx01.cooperfrutas.example; spf=fail
+ smtp.mailfrom=mailer-203-0-113-25.example; dkim=none; dmarc=fail
+ header.from=cooperfrutas-ti.example
+From: "Suporte TI Cooperfrutas" <suporte@cooperfrutas-ti.example>
+To: maria.souza@cooperfrutas.example
+Subject: URGENTE: sua caixa de e-mail =?utf-8?q?ser=C3=A1?= bloqueada hoje
+Date: Tue, 24 Nov 2026 10:12:05 +0000
+Message-ID: <9104371323492851814@mailer-203-0-113-25.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============1995925192890628247=="
+
+--===============1995925192890628247==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Prezado(a), sua caixa de e-mail atingiu o limite e ser=C3=A1 bloqueada hoje. =
+Verifique sua conta em https://webmail.cooperfrutas.example para evitar o can=
+celamento.
+
+--===============1995925192890628247==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Prezado(a),</p><p>Sua caixa de e-mail atingiu o limite e ser=
+=C3=A1 <b>bloqueada hoje</b>.</p>
+<p>Para evitar o cancelamento, <a href=3D"https://cooperfrutas-login.example/=
+owa/verificar-conta?u=3Dmaria.souza">https://webmail.cooperfrutas.example</a>=
+ e confirme sua senha.</p>
+<p>Equipe de TI</p></body></html>
+
+--===============1995925192890628247==--

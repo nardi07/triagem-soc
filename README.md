@@ -1,10 +1,11 @@
 # Triagem SOC — notebooks de 1 botão para o analista N1
 
-Dois notebooks em Python (Google Colab) que leem logs, apontam o que é suspeito e **já entregam o ticket N1 pronto**, com linha do tempo, evidências, ATT&CK, decisão de escalonamento e lacunas.
+Três notebooks em Python (Google Colab) que leem logs, apontam o que é suspeito e **já entregam o ticket N1 pronto**, com linha do tempo, evidências, ATT&CK, decisão de escalonamento e lacunas.
 
 | Notebook | O que analisa | Abrir |
 |---|---|---|
 | [`triagem_autenticacao.ipynb`](notebooks/triagem_autenticacao.ipynb) | logins do Windows (4624/4625/4740…), do Linux (sshd) e do **Microsoft 365 / Entra ID** (com a auditoria da caixa de e-mail): brute force, password spraying, MFA fatigue, conta comprometida, login de país incomum, regra que desvia e-mails (BEC), conta desativada em uso | [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nardi07/triagem-soc/blob/main/notebooks/triagem_autenticacao.ipynb) |
+| [`triagem_email.ipynb`](notebooks/triagem_email.ipynb) | **e-mail suspeito / phishing** (`.eml` ou o original colado em `.txt`/`.docx`): SPF/DKIM/DMARC, From x Return-Path x Reply-To, domínio que imita a empresa, links e anexos (com SHA256), fraude BEC | [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nardi07/triagem-soc/blob/main/notebooks/triagem_email.ipynb) |
 | [`triagem_processos.ipynb`](notebooks/triagem_processos.ipynb) | o que foi **executado** na máquina. Windows (Sysmon 1 / 4688 / EDR): macro do Office, PowerShell codificado, LOLBins, mimikatz, apagar backups, persistência, reconhecimento. Linux (`sudo` e `cron` do auth.log/syslog): conta criada, conta virando sudo, crontab, `curl \| bash`, rastros apagados, shell reverso | [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nardi07/triagem-soc/blob/main/notebooks/triagem_processos.ipynb) |
 
 > ⚠️ Ferramentas de **triagem**, feitas para estudo e portfólio. Elas apontam onde olhar e explicam por quê; a conclusão é do analista e o procedimento da empresa prevalece. Todos os dados deste repositório são fictícios.
@@ -15,7 +16,7 @@ Os notebooks analisam um log; os **[playbooks](playbooks/README.md)** conduzem o
 
 | Playbook | Notebook que ajuda |
 |---|---|
-| [01 Phishing](playbooks/01-phishing.md) | — (análise manual) |
+| [01 Phishing](playbooks/01-phishing.md) | e-mail |
 | [02 Brute force e password spraying](playbooks/02-brute-force-e-spraying.md) | autenticação |
 | [03 Conta comprometida no Microsoft 365](playbooks/03-conta-comprometida-m365.md) | autenticação |
 | [04 Processo suspeito no Windows](playbooks/04-processo-suspeito.md) | processos |
@@ -31,7 +32,7 @@ Os notebooks analisam um log; os **[playbooks](playbooks/README.md)** conduzem o
 
 **Formatos aceitos:** `.txt`, `.log`, `.csv`, Excel `.xlsx` e Word `.docx` (log colado ou em tabela); o de processos também lê `.json`/`.jsonl`. O botão de upload aparece em toda rodada: se um arquivo der erro, rode ▶️ de novo e escolha outro.
 
-**Qual usar?** *Quem tentou entrar e conseguiu?* (e, na nuvem, o que fez na caixa de e-mail) → autenticação (4624/4625, `sshd`, Microsoft 365). *O que foi executado?* → processos (`Image`/`CommandLine`, `sudo`, `cron`). Um log de servidor Linux costuma ter os dois: rode o mesmo arquivo nos dois notebooks. Horários em UTC são convertidos para Brasília (UTC-3).
+**Qual usar?** *Quem tentou entrar e conseguiu?* (e, na nuvem, o que fez na caixa de e-mail) → autenticação (4624/4625, `sshd`, Microsoft 365). *O que foi executado?* → processos (`Image`/`CommandLine`, `sudo`, `cron`). *Esse e-mail é golpe?* → e-mail (`.eml`). Um log de servidor Linux costuma ter os dois: rode o mesmo arquivo nos dois notebooks. Horários em UTC são convertidos para Brasília (UTC-3).
 
 ## Exemplo de resultado
 
@@ -138,7 +139,7 @@ O ticket inclui a **árvore de processos** (pai → filho), os IOCs defangados e
 ## Estrutura
 
 ```
-notebooks/        os dois notebooks
+notebooks/        os três notebooks
 logs_teste/       logs fictícios em CSV, LOG, Excel e Word para testar
 exemplos_saida/   tickets (.txt) e planilhas (.xlsx) gerados a partir dos logs de teste
 playbooks/        guias de procedimento N1 para cada tipo de alerta
@@ -159,6 +160,7 @@ docs/             resultado esperado de cada teste e tickets N1 de referência
 - São heurísticas: não substituem SIEM, EDR nem a análise do analista.
 - Cada notebook vê uma fonte só (autenticação **ou** processos); não cruza com rede, proxy, firewall ou e-mail.
 - No Linux, o de processos vê só o que passou pelo `sudo` e pelo `cron`; comandos digitados sem `sudo` precisam de `auditd` ou EDR.
+- O de e-mail **não abre links nem anexos** (por segurança): reputação, sandbox e o conteúdo real dos anexos ficam com o analista. Ele não lê `.msg` do Outlook: salve como `.eml`.
 - O de autenticação agrupa por IP de origem: um ataque distribuído por muitos IPs, com poucas tentativas cada, não aparece como um ataque só.
 - Com NLA ativada, falhas de RDP podem aparecer como LogonType 3; nesse caso o aviso de "RDP exposto" não aparece.
 - Não há baseline do ambiente (horários normais, contas de serviço, IPs de VPN).

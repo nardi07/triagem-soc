@@ -1,0 +1,323 @@
+ℹ️ Domínio da empresa considerado: cooperfrutas.example (mude DOMINIOS_EMPRESA no topo se estiver errado)
+
+======================================================================
+TICKET DE TRIAGEM — N1 · PHISHING                           #001
+Título:  [ALTA] Phishing de credenciais (página falsa de login) · de suporte@cooperfrutas-ti[.]example · "URGENTE: sua caixa de e-mail será bloqueada hoje"
+Recebido em: 24/11/2026 07:12:05 BRT     Arquivo: teste_email_1_credenciais.eml     Analista: ____________
+Regra/origem: classificador heurístico de e-mail · pontuação 25
+Destinatário(s) neste arquivo: maria.souza@cooperfrutas.example
+
+CABEÇALHOS
+| Campo | Valor |
+|---|---|
+| From (exibido) | Suporte TI Cooperfrutas <suporte@cooperfrutas-ti[.]example> |
+| Return-Path (envelope) | bounce@mailer-203-0-113-25[.]example |
+| Reply-To | - |
+| Assunto | URGENTE: sua caixa de e-mail será bloqueada hoje |
+| Message-ID | <9104371323492851814@mailer-203-0-113-25.example> |
+
+AUTENTICAÇÃO
+- SPF: fail   ·   DKIM: none   ·   DMARC: fail
+
+CAMINHO (Received, de baixo para cima: o primeiro é o mais perto da origem)
+1. de mailer-203-0-113-25.example → por mx01.cooperfrutas.example  ·  IPs: 203[.]0[.]113[.]25
+2. de mx01.cooperfrutas.example → por mbx02.cooperfrutas.example  ·  IPs: 10[.]50[.]0[.]10
+
+LINKS (2) — defangados, NÃO abra no seu computador
+⚠️ hxxps://cooperfrutas-login[.]example/owa/verificar-conta?u=maria[.]souza  (texto exibido: "https://webmail.cooperfrutas.example")
+      → o texto mostra webmail.cooperfrutas.example, mas o link leva para cooperfrutas-login.example; página de login/verificação fora de domínio confiável; domínio imita cooperfrutas.example
+   hxxps://webmail[.]cooperfrutas[.]example
+
+EVIDÊNCIAS (fato → por que preocupa → hipótese benigna)
+• [E09 +6] Link suspeito
+    Fato: hxxps://cooperfrutas-login[.]example/owa/verificar-conta?u=maria[.]souza  →  o texto mostra webmail.cooperfrutas.example, mas o link leva para cooperfrutas-login.example; página de login/verificação fora de domínio confiável; domínio imita cooperfrutas.example
+    Por que preocupa: O link é o caminho do golpe: página falsa de login (roubo de senha) ou download de malware.
+    Hipótese benigna: Links de rastreio de marketing também redirecionam; avalie junto com o remetente.
+• [E06 +5] Domínio do remetente IMITA um domínio confiável
+    Fato: @cooperfrutas-ti.example parece @cooperfrutas.example
+    Por que preocupa: Typosquatting/homoglifo (rn↔m, 0↔o, l↔1, hífen a mais) engana quem lê rápido.
+    Hipótese benigna: Raro: domínios novos legítimos do próprio fornecedor (confirme com ele por telefone).
+• [E03 +4] DMARC = fail
+    Fato: Authentication-Results: dmarc=fail
+    Por que preocupa: DMARC falha quando nem SPF nem DKIM passam ALINHADOS com o domínio do From: o From provavelmente é falso.
+    Hipótese benigna: Domínio sem política DMARC ('none') não prova fraude, só não protege.
+• [E01 +3] SPF = fail
+    Fato: Authentication-Results: spf=fail (envelope: mailer-203-0-113-25.example)
+    Por que preocupa: O servidor que enviou NÃO está autorizado pelo domínio do envelope: sinal clássico de falsificação.
+    Hipótese benigna: Encaminhamentos e listas de e-mail às vezes quebram o SPF; confira DKIM e DMARC.
+• [E08 +3] Linguagem de golpe (urgência/ameaça, pede senha/login/dados)
+    Fato: Assunto: URGENTE: sua caixa de e-mail será bloqueada hoje
+    Por que preocupa: Pressa, dinheiro e pedido de credencial são as alavancas de quase todo phishing.
+    Hipótese benigna: Cobranças reais também falam de pagamento: o peso vem junto com os outros sinais.
+• [E02 +2] DKIM = none
+    Fato: Authentication-Results: dkim=none
+    Por que preocupa: Sem assinatura válida, não há garantia de que o conteúdo veio do domínio que diz enviar.
+    Hipótese benigna: Alguns sistemas pequenos não assinam; sozinho é sinal fraco.
+• [E04 +2] From diferente do Return-Path (envelope)
+    Fato: From: @cooperfrutas-ti.example  ·  Return-Path: @mailer-203-0-113-25.example
+    Por que preocupa: O endereço que aparece não é o que realmente enviou.
+    Hipótese benigna: Plataformas de envio usam Return-Path próprio (bounce); veja se o domínio é de um serviço conhecido.
+
+ENRIQUECIMENTO
+| IOC (defangado) | Tipo | Fonte consultada | Resultado |
+|---|---|---|---|
+| suporte@cooperfrutas-ti[.]example | remetente (From) | VirusTotal / whois (idade do domínio) / MXToolbox | (preencher) |
+| bounce@mailer-203-0-113-25[.]example | envelope (Return-Path) | VirusTotal / whois (idade do domínio) / MXToolbox | (preencher) |
+| cooperfrutas-ti[.]example | domínio | VirusTotal / whois (idade do domínio) / MXToolbox | (preencher) |
+| mailer-203-0-113-25[.]example | domínio | VirusTotal / whois (idade do domínio) / MXToolbox | (preencher) |
+| 203[.]0[.]113[.]25 | IP de origem (Received) | AbuseIPDB / VirusTotal | (preencher) |
+| hxxps://cooperfrutas-login[.]example/owa/verificar-conta?u=maria[.]souza | URL | urlscan.io / VirusTotal / URLhaus | (preencher) |
+
+ESCOPO (preencher após busca)
+- Quantas pessoas receberam o mesmo e-mail (remetente/assunto/URL/hash)? ____
+- Alguém CLICOU no link ou ABRIU o anexo (proxy/DNS/EDR)? ____
+- Alguém DIGITOU a senha (logins suspeitos depois do clique → notebook de autenticação)? ____
+
+CLASSIFICAÇÃO
+- [x] TP  [ ] FP  [ ] Benigno-TP  [ ] Inconclusivo   (TP provável)
+- Severidade: ALTA — sobe para ALTA/CRÍTICA se alguém clicou, abriu o anexo ou digitou a senha
+- ATT&CK: Initial Access → T1566.002 (Spearphishing Link) · Execution → T1204.001 (User Execution: Malicious Link)
+
+DECISÃO
+- [ ] Fechado   [x] Escalado ao N2 se houve interação · [x] pedido de bloqueio/remoção
+  - Recomendação (decisão do N2): remover o e-mail de todas as caixas, bloquear remetente/domínio/URL/hash, e — se alguém digitou a senha — resetar a senha e revogar as sessões (playbook 03); se alguém abriu o anexo, playbook 04.
+
+NÃO VERIFICADO / LACUNAS
+- O notebook NÃO abre links nem anexos: reputação, sandbox e conteúdo real precisam de análise à parte.
+- Escopo e interação dos usuários (gateway, proxy, EDR, logins).
+
+### 🔎 Extras para estudo
+KQL: EmailEvents | where SenderFromAddress == "suporte@cooperfrutas-ti.example" or Subject == "URGENTE: sua caixa de e-mail será bloqueada hoje" | project Timestamp, RecipientEmailAddress, DeliveryAction
+KQL: UrlClickEvents | where Url has "cooperfrutas-login.example" | project Timestamp, AccountUpn, Url, ActionType
+SPL: index=email sender="suporte@cooperfrutas-ti.example" | stats count by recipient, subject
+
+======================================================================
+TICKET DE TRIAGEM — N1 · PHISHING                           #002
+Título:  [ALTA] Phishing com anexo malicioso · de nf@pagamentos-boleto[.]example · "Nota fiscal e boleto em atraso - pagamento hoje"
+Recebido em: 25/11/2026 10:40:00 BRT     Arquivo: teste_email_2_anexo_malicioso.eml     Analista: ____________
+Regra/origem: classificador heurístico de e-mail · pontuação 23
+Destinatário(s) neste arquivo: joao.lima@cooperfrutas.example
+
+CABEÇALHOS
+| Campo | Valor |
+|---|---|
+| From (exibido) | Financeiro <nf@pagamentos-boleto[.]example> |
+| Return-Path (envelope) | nf@envio-198-51-100-23[.]example |
+| Reply-To | - |
+| Assunto | Nota fiscal e boleto em atraso - pagamento hoje |
+| Message-ID | <2124190238443808966@envio-198-51-100-23.example> |
+
+AUTENTICAÇÃO
+- SPF: softfail   ·   DKIM: none   ·   DMARC: fail
+
+CAMINHO (Received, de baixo para cima: o primeiro é o mais perto da origem)
+1. de envio-198-51-100-23.example → por mx01.cooperfrutas.example  ·  IPs: 198[.]51[.]100[.]23
+2. de mx01.cooperfrutas.example → por mbx02.cooperfrutas.example  ·  IPs: 10[.]50[.]0[.]10
+
+ANEXOS (2) — NÃO abra; consulte o HASH, não envie o arquivo
+⚠️ Nota_Fiscal_2611.pdf.zip · application/zip · 193 bytes
+      SHA256: d1242c1ebecfbc1beaba90ccf19a8ce65261ccaa532c80df842a88c5493ffe24
+      → extensão dupla (.pdf.zip): esconde o tipo real; arquivo compactado (.zip): esconde o conteúdo do antivírus; dentro dele: Nota_Fiscal_2611.pdf.exe
+⚠️ boleto_2611.docm · application/vnd.ms-word.document.macroenabled.12 · 42 bytes
+      SHA256: 6d0d47d7a73f43b545e4ab3c75dd664fdd1e28d85808e1f2936fb805c64c12e7
+      → documento que pode ter macro (.docm)
+
+EVIDÊNCIAS (fato → por que preocupa → hipótese benigna)
+• [E10 +7] Anexo perigoso
+    Fato: Nota_Fiscal_2611.pdf.zip (193 bytes, SHA256 d1242c1ebecfbc1b…)  →  extensão dupla (.pdf.zip): esconde o tipo real; arquivo compactado (.zip): esconde o conteúdo do antivírus; dentro dele: Nota_Fiscal_2611.pdf.exe
+    Por que preocupa: Anexo é o jeito mais direto de instalar malware quando a vítima abre.
+    Hipótese benigna: Faturas reais vêm em PDF de remetente autenticado; macro e executável quase nunca são legítimos.
+• [E03 +4] DMARC = fail
+    Fato: Authentication-Results: dmarc=fail
+    Por que preocupa: DMARC falha quando nem SPF nem DKIM passam ALINHADOS com o domínio do From: o From provavelmente é falso.
+    Hipótese benigna: Domínio sem política DMARC ('none') não prova fraude, só não protege.
+• [E08 +3] Linguagem de golpe (urgência/ameaça, dinheiro/pagamento)
+    Fato: Assunto: Nota fiscal e boleto em atraso - pagamento hoje
+    Por que preocupa: Pressa, dinheiro e pedido de credencial são as alavancas de quase todo phishing.
+    Hipótese benigna: Cobranças reais também falam de pagamento: o peso vem junto com os outros sinais.
+• [E10 +3] Anexo perigoso
+    Fato: boleto_2611.docm (42 bytes, SHA256 6d0d47d7a73f43b5…)  →  documento que pode ter macro (.docm)
+    Por que preocupa: Anexo é o jeito mais direto de instalar malware quando a vítima abre.
+    Hipótese benigna: Faturas reais vêm em PDF de remetente autenticado; macro e executável quase nunca são legítimos.
+• [E01 +2] SPF = softfail
+    Fato: Authentication-Results: spf=softfail (envelope: envio-198-51-100-23.example)
+    Por que preocupa: O servidor que enviou NÃO está autorizado pelo domínio do envelope: sinal clássico de falsificação.
+    Hipótese benigna: Encaminhamentos e listas de e-mail às vezes quebram o SPF; confira DKIM e DMARC.
+• [E02 +2] DKIM = none
+    Fato: Authentication-Results: dkim=none
+    Por que preocupa: Sem assinatura válida, não há garantia de que o conteúdo veio do domínio que diz enviar.
+    Hipótese benigna: Alguns sistemas pequenos não assinam; sozinho é sinal fraco.
+• [E04 +2] From diferente do Return-Path (envelope)
+    Fato: From: @pagamentos-boleto.example  ·  Return-Path: @envio-198-51-100-23.example
+    Por que preocupa: O endereço que aparece não é o que realmente enviou.
+    Hipótese benigna: Plataformas de envio usam Return-Path próprio (bounce); veja se o domínio é de um serviço conhecido.
+
+ENRIQUECIMENTO
+| IOC (defangado) | Tipo | Fonte consultada | Resultado |
+|---|---|---|---|
+| nf@pagamentos-boleto[.]example | remetente (From) | VirusTotal / whois (idade do domínio) / MXToolbox | (preencher) |
+| nf@envio-198-51-100-23[.]example | envelope (Return-Path) | VirusTotal / whois (idade do domínio) / MXToolbox | (preencher) |
+| pagamentos-boleto[.]example | domínio | VirusTotal / whois (idade do domínio) / MXToolbox | (preencher) |
+| envio-198-51-100-23[.]example | domínio | VirusTotal / whois (idade do domínio) / MXToolbox | (preencher) |
+| 198[.]51[.]100[.]23 | IP de origem (Received) | AbuseIPDB / VirusTotal | (preencher) |
+| d1242c1ebecfbc1beaba90ccf19a8ce65261ccaa532c80df842a88c5493ffe24 | SHA256 do anexo Nota_Fiscal_2611.pdf.zip | VirusTotal (pelo HASH) | (preencher) |
+| 6d0d47d7a73f43b545e4ab3c75dd664fdd1e28d85808e1f2936fb805c64c12e7 | SHA256 do anexo boleto_2611.docm | VirusTotal (pelo HASH) | (preencher) |
+
+ESCOPO (preencher após busca)
+- Quantas pessoas receberam o mesmo e-mail (remetente/assunto/URL/hash)? ____
+- Alguém CLICOU no link ou ABRIU o anexo (proxy/DNS/EDR)? ____
+- Alguém DIGITOU a senha (logins suspeitos depois do clique → notebook de autenticação)? ____
+
+CLASSIFICAÇÃO
+- [x] TP  [ ] FP  [ ] Benigno-TP  [ ] Inconclusivo   (TP provável)
+- Severidade: ALTA — sobe para ALTA/CRÍTICA se alguém clicou, abriu o anexo ou digitou a senha
+- ATT&CK: Initial Access → T1566.001 (Spearphishing Attachment) · Execution → T1204.002 (User Execution: Malicious File)
+
+DECISÃO
+- [ ] Fechado   [x] Escalado ao N2 se houve interação · [x] pedido de bloqueio/remoção
+  - Recomendação (decisão do N2): remover o e-mail de todas as caixas, bloquear remetente/domínio/URL/hash, e — se alguém digitou a senha — resetar a senha e revogar as sessões (playbook 03); se alguém abriu o anexo, playbook 04.
+
+NÃO VERIFICADO / LACUNAS
+- O notebook NÃO abre links nem anexos: reputação, sandbox e conteúdo real precisam de análise à parte.
+- Escopo e interação dos usuários (gateway, proxy, EDR, logins).
+
+### 🔎 Extras para estudo
+KQL: EmailEvents | where SenderFromAddress == "nf@pagamentos-boleto.example" or Subject == "Nota fiscal e boleto em atraso - pagamento hoje" | project Timestamp, RecipientEmailAddress, DeliveryAction
+KQL: EmailAttachmentInfo | where SHA256 == "d1242c1ebecfbc1beaba90ccf19a8ce65261ccaa532c80df842a88c5493ffe24" | project Timestamp, RecipientEmailAddress, FileName
+KQL: EmailAttachmentInfo | where SHA256 == "6d0d47d7a73f43b545e4ab3c75dd664fdd1e28d85808e1f2936fb805c64c12e7" | project Timestamp, RecipientEmailAddress, FileName
+SPL: index=email sender="nf@pagamentos-boleto.example" | stats count by recipient, subject
+
+======================================================================
+TICKET DE TRIAGEM — N1 · PHISHING                           #003
+Título:  [ALTA] Fraude BEC (pedido de pagamento/troca de dados) · de carlos[.]diretor[.]ficticio[.]soc@gmail[.]com · "Pagamento urgente fornecedor"
+Recebido em: 26/11/2026 15:05:00 BRT     Arquivo: teste_email_3_bec.eml     Analista: ____________
+Regra/origem: classificador heurístico de e-mail · pontuação 12
+Destinatário(s) neste arquivo: financeiro@cooperfrutas.example
+
+CABEÇALHOS
+| Campo | Valor |
+|---|---|
+| From (exibido) | Carlos Andrade - Diretor <carlos[.]diretor[.]ficticio[.]soc@gmail[.]com> |
+| Return-Path (envelope) | carlos[.]diretor[.]ficticio[.]soc@gmail[.]com |
+| Reply-To | c[.]andrade[.]diretoria@mail-externo[.]example |
+| Assunto | Pagamento urgente fornecedor |
+| Message-ID | <4305076679038204549@gmail.com> |
+
+AUTENTICAÇÃO
+- SPF: pass   ·   DKIM: pass (d=gmail.com)   ·   DMARC: pass
+
+CAMINHO (Received, de baixo para cima: o primeiro é o mais perto da origem)
+1. de mail-sor-f41.google.example → por mx01.cooperfrutas.example  ·  IPs: 192[.]0[.]2[.]77
+2. de mx01.cooperfrutas.example → por mbx02.cooperfrutas.example  ·  IPs: 10[.]50[.]0[.]10
+
+EVIDÊNCIAS (fato → por que preocupa → hipótese benigna)
+• [E12 +4] Padrão de fraude BEC (troca de conta, favor urgente, sigilo)
+    Fato: Corpo pede pagamento em nova conta, favor urgente ou sigilo
+    Por que preocupa: BEC não tem link nem anexo: a fraude é convencer alguém a pagar ou mudar dados bancários.
+    Hipótese benigna: Troca de banco real de fornecedor existe, mas sempre se confirma por telefone já conhecido.
+• [E07 +3] Cargo/área da empresa enviando de e-mail gratuito
+    Fato: From: "Carlos Andrade - Diretor" <carlos.diretor.ficticio.soc@gmail.com>
+    Por que preocupa: Diretores, Financeiro e TI não usam Gmail/Outlook pessoal para assuntos da empresa.
+    Hipótese benigna: Funcionário usando e-mail pessoal por engano: confirme por outro canal.
+• [E08 +3] Linguagem de golpe (urgência/ameaça, dinheiro/pagamento)
+    Fato: Assunto: Pagamento urgente fornecedor
+    Por que preocupa: Pressa, dinheiro e pedido de credencial são as alavancas de quase todo phishing.
+    Hipótese benigna: Cobranças reais também falam de pagamento: o peso vem junto com os outros sinais.
+• [E05 +2] Reply-To leva a resposta para OUTRO endereço
+    Fato: From: @gmail.com  ·  Reply-To: c.andrade.diretoria@mail-externo.example
+    Por que preocupa: Quem responder fala com o atacante, não com quem aparece no From. Muito comum em fraude de pagamento (BEC).
+    Hipótese benigna: Algumas empresas usam um endereço de atendimento no Reply-To; confira se é delas.
+
+ENRIQUECIMENTO
+| IOC (defangado) | Tipo | Fonte consultada | Resultado |
+|---|---|---|---|
+| carlos[.]diretor[.]ficticio[.]soc@gmail[.]com | remetente (From) | VirusTotal / whois (idade do domínio) / MXToolbox | (preencher) |
+| carlos[.]diretor[.]ficticio[.]soc@gmail[.]com | envelope (Return-Path) | VirusTotal / whois (idade do domínio) / MXToolbox | (preencher) |
+| c[.]andrade[.]diretoria@mail-externo[.]example | Reply-To | VirusTotal / whois (idade do domínio) / MXToolbox | (preencher) |
+| mail-externo[.]example | domínio | VirusTotal / whois (idade do domínio) / MXToolbox | (preencher) |
+| 192[.]0[.]2[.]77 | IP de origem (Received) | AbuseIPDB / VirusTotal | (preencher) |
+
+ESCOPO (preencher após busca)
+- Quantas pessoas receberam o mesmo e-mail (remetente/assunto/URL/hash)? ____
+- Alguém CLICOU no link ou ABRIU o anexo (proxy/DNS/EDR)? ____
+- Alguém DIGITOU a senha (logins suspeitos depois do clique → notebook de autenticação)? ____
+
+CLASSIFICAÇÃO
+- [x] TP  [ ] FP  [ ] Benigno-TP  [ ] Inconclusivo   (TP provável)
+- Severidade: ALTA — sobe para ALTA/CRÍTICA se alguém clicou, abriu o anexo ou digitou a senha
+- ATT&CK: Initial Access → T1566 (Phishing) · Defense Evasion → T1656 (Impersonation)
+
+DECISÃO
+- [ ] Fechado   [x] Escalado ao N2 se houve interação · [x] pedido de bloqueio/remoção
+  - Recomendação (decisão do N2): remover o e-mail de todas as caixas, bloquear remetente/domínio/URL/hash, e — se alguém digitou a senha — resetar a senha e revogar as sessões (playbook 03); se alguém abriu o anexo, playbook 04.
+  - BEC: avisar o Financeiro/a área alvo para NÃO pagar e confirmar qualquer mudança bancária por telefone já conhecido.
+
+NÃO VERIFICADO / LACUNAS
+- O notebook NÃO abre links nem anexos: reputação, sandbox e conteúdo real precisam de análise à parte.
+- Escopo e interação dos usuários (gateway, proxy, EDR, logins).
+
+### 🔎 Extras para estudo
+KQL: EmailEvents | where SenderFromAddress == "carlos.diretor.ficticio.soc@gmail.com" or Subject == "Pagamento urgente fornecedor" | project Timestamp, RecipientEmailAddress, DeliveryAction
+SPL: index=email sender="carlos.diretor.ficticio.soc@gmail.com" | stats count by recipient, subject
+
+======================================================================
+TICKET DE TRIAGEM — N1 · PHISHING                           #004
+Título:  [BAIXA] Sem sinais fortes · de comunicacao@cooperfrutas[.]example · "Agenda da confraternização de fim de ano"
+Recebido em: 27/11/2026 09:00:00 BRT     Arquivo: teste_email_4_legitimo.eml     Analista: ____________
+Regra/origem: classificador heurístico de e-mail · pontuação 0
+Destinatário(s) neste arquivo: todos@cooperfrutas.example
+
+CABEÇALHOS
+| Campo | Valor |
+|---|---|
+| From (exibido) | Comunicação Interna <comunicacao@cooperfrutas[.]example> |
+| Return-Path (envelope) | comunicacao@cooperfrutas[.]example |
+| Reply-To | - |
+| Assunto | Agenda da confraternização de fim de ano |
+| Message-ID | <1143814875817655335@cooperfrutas.example> |
+
+AUTENTICAÇÃO
+- SPF: pass   ·   DKIM: pass (d=cooperfrutas.example)   ·   DMARC: pass
+
+CAMINHO (Received, de baixo para cima: o primeiro é o mais perto da origem)
+1. de exch01.cooperfrutas.example → por mx01.cooperfrutas.example  ·  IPs: 10[.]50[.]0[.]20
+2. de mx01.cooperfrutas.example → por mbx02.cooperfrutas.example  ·  IPs: 10[.]50[.]0[.]10
+
+LINKS (1) — defangados, NÃO abra no seu computador
+   hxxps://intranet[.]cooperfrutas[.]example/noticias/confraternizacao  (texto exibido: "programação na intranet")
+
+EVIDÊNCIAS (fato → por que preocupa → hipótese benigna)
+- Nenhum sinal das regras. Confira o contexto (esperado? remetente conhecido?) antes de fechar.
+
+ENRIQUECIMENTO
+| IOC (defangado) | Tipo | Fonte consultada | Resultado |
+|---|---|---|---|
+
+ESCOPO (preencher após busca)
+- Quantas pessoas receberam o mesmo e-mail (remetente/assunto/URL/hash)? ____
+- Alguém CLICOU no link ou ABRIU o anexo (proxy/DNS/EDR)? ____
+- Alguém DIGITOU a senha (logins suspeitos depois do clique → notebook de autenticação)? ____
+
+CLASSIFICAÇÃO
+- [ ] TP  [ ] FP  [x] Benigno-TP/legítimo  [ ] Inconclusivo   (Benigno provável (confirmar contexto))
+- Severidade: BAIXA — sobe para ALTA/CRÍTICA se alguém clicou, abriu o anexo ou digitou a senha
+
+DECISÃO
+- [x] Fechado como legítimo/benigno, SE o contexto confirmar (remetente conhecido, e-mail esperado). Documente o motivo.
+
+NÃO VERIFICADO / LACUNAS
+- O notebook NÃO abre links nem anexos: reputação, sandbox e conteúdo real precisam de análise à parte.
+- Escopo e interação dos usuários (gateway, proxy, EDR, logins).
+
+### 🔎 Extras para estudo
+KQL: EmailEvents | where SenderFromAddress == "comunicacao@cooperfrutas.example" or Subject == "Agenda da confraternização de fim de ano" | project Timestamp, RecipientEmailAddress, DeliveryAction
+SPL: index=email sender="comunicacao@cooperfrutas.example" | stats count by recipient, subject
+
+===== RESUMO =====
+                          Arquivo                             Remetente      SPF DMARC  Links_Suspeitos  Anexos_Suspeitos                                            Tipo Severidade
+    teste_email_1_credenciais.eml       suporte@cooperfrutas-ti.example     fail  fail                1                 0 Phishing de credenciais (página falsa de login)       ALTA
+teste_email_2_anexo_malicioso.eml          nf@pagamentos-boleto.example softfail  fail                0                 2                    Phishing com anexo malicioso       ALTA
+            teste_email_3_bec.eml carlos.diretor.ficticio.soc@gmail.com     pass  pass                0                 0 Fraude BEC (pedido de pagamento/troca de dados)       ALTA
+       teste_email_4_legitimo.eml      comunicacao@cooperfrutas.example     pass  pass                0                 0                               Sem sinais fortes      BAIXA
+
+4 e-mail(s) analisado(s).

@@ -8,7 +8,7 @@ Guias de procedimento para o analista N1: **o que fazer, em que ordem e quando e
 
 | # | Playbook | Quando usar | Notebook que ajuda |
 |---|---|---|---|
-| 01 | [Phishing](01-phishing.md) | e-mail suspeito reportado ou bloqueado | — (análise manual por enquanto) |
+| 01 | [Phishing](01-phishing.md) | e-mail suspeito reportado ou bloqueado | [e-mail](../notebooks/triagem_email.ipynb) |
 | 02 | [Brute force e password spraying](02-brute-force-e-spraying.md) | muitas falhas de logon de uma origem | [autenticação](../notebooks/triagem_autenticacao.ipynb) |
 | 03 | [Conta comprometida no Microsoft 365](03-conta-comprometida-m365.md) | MFA negado várias vezes, login de país incomum, regra de e-mail nova | [autenticação](../notebooks/triagem_autenticacao.ipynb) |
 | 04 | [Processo suspeito no Windows](04-processo-suspeito.md) | Office abrindo shell, PowerShell codificado, LOLBins | [processos](../notebooks/triagem_processos.ipynb) |
