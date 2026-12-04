@@ -9,6 +9,19 @@ Dois notebooks em Python (Google Colab) que leem logs, apontam o que é suspeito
 
 > ⚠️ Ferramentas de **triagem**, feitas para estudo e portfólio. Elas apontam onde olhar e explicam por quê; a conclusão é do analista e o procedimento da empresa prevalece. Todos os dados deste repositório são fictícios.
 
+## Playbooks N1
+
+Os notebooks analisam um log; os **[playbooks](playbooks/README.md)** conduzem o alerta inteiro: primeiros 5 minutos, perguntas da investigação (com KQL e SPL), como classificar, quando escalar, modelo de ticket e erros comuns.
+
+| Playbook | Notebook que ajuda |
+|---|---|
+| [01 Phishing](playbooks/01-phishing.md) | — (análise manual) |
+| [02 Brute force e password spraying](playbooks/02-brute-force-e-spraying.md) | autenticação |
+| [03 Conta comprometida no Microsoft 365](playbooks/03-conta-comprometida-m365.md) | autenticação |
+| [04 Processo suspeito no Windows](playbooks/04-processo-suspeito.md) | processos |
+| [05 Servidor Linux invadido](playbooks/05-servidor-linux-invadido.md) | autenticação + processos |
+| [06 Conta desativada em uso](playbooks/06-conta-desativada-em-uso.md) | autenticação |
+
 ## Como usar
 
 1. Clique em **Abrir no Colab**.
@@ -128,6 +141,7 @@ O ticket inclui a **árvore de processos** (pai → filho), os IOCs defangados e
 notebooks/        os dois notebooks
 logs_teste/       logs fictícios em CSV, LOG, Excel e Word para testar
 exemplos_saida/   tickets (.txt) e planilhas (.xlsx) gerados a partir dos logs de teste
+playbooks/        guias de procedimento N1 para cada tipo de alerta
 docs/             resultado esperado de cada teste e tickets N1 de referência
 ```
 
